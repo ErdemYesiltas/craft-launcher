@@ -23,7 +23,7 @@ assets/fonts/                           Figtree (OFL-1.1) and font assets for pa
 
 `core` depends on no other workspace crate and builds for `wasm32-unknown-unknown`. `native` uses `core`. `ui-egui` uses `core`, and `native` only behind `cfg(not(target_arch = "wasm32"))` or through a trait the desktop shell implements. Windows, tray icons and notifications are opened only in the apps. File-system, process and OS code is `cfg(not(target_arch = "wasm32"))`.
 
-The product name in user-facing text is ArtCraft Launcher, and the suite is the Craft App Suite. Machine names stay lowercase: crates and binaries (`artcraft-launcher`, `artcraft-launcher-*`), file names, and the app id `ai.storyteller.artcraft-launcher`.
+The product name in user-facing text is StudioCraft, and the suite is the Craft App Suite. Machine names stay lowercase: binaries and app packages (`studiocraft`, `studiocraft-web`), file names, and the app id `io.github.erdemyesiltas.studiocraft`. The library crates keep upstream's `artcraft-launcher-{core,native,ui-egui}` names so merges from ArtCraft Launcher stay easy.
 
 ## Errors and tests
 
@@ -45,7 +45,7 @@ A CJK language is drawn with the system's own CJK font (`crates/ui-egui/src/cjk_
 
 ## Icons and brand assets
 
-`ATTRIBUTION.md` has a row per bundled asset: path, title, author, source, licence. The ArtCraft name, logo and "A" mark in `docs/brand/` (the header logo and the tray icon) are trademarks, not MIT/Apache (`docs/brand/LICENSE-brand.txt`). The app icon and the tray icon are renders of the supplied "A" mark. `packaging/icons.sh` (needs `resvg`; runs on any OS) regenerates them. `assets/app-icons/` is copied from each app's repo (`assets/app-icon/hicolor/128x128/apps/ai.storyteller.<app>.png`).
+`ATTRIBUTION.md` has a row per bundled asset: path, title, author, source, licence. The ArtCraft name, logo and "A" mark are ArtCraft trademarks and are not part of this fork. The StudioCraft mark and wordmark in `assets/brand/` are original artwork; the app icon, tray icon and nightly icon are renders of them. `packaging/icons.sh` (needs `resvg`; runs on any OS) regenerates them. `assets/app-icons/` is copied from each app's repo (`assets/app-icon/hicolor/128x128/apps/ai.storyteller.<app>.png`).
 
 ## Offline builds
 

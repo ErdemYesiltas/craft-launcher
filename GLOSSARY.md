@@ -1,6 +1,6 @@
-# ArtCraft Launcher
+# StudioCraft
 
-How ArtCraft Launcher installs, updates and launches the Craft App Suite on each platform.
+How StudioCraft (a fork of ArtCraft Launcher) installs, updates and launches the Craft App Suite on each platform.
 
 ## Announcements
 

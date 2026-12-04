@@ -108,7 +108,7 @@ fn build_agent() -> ureq::Agent {
         .https_only(true)
         .timeout_global(Some(Duration::from_secs(20)))
         .max_redirects(0)
-        .user_agent("ArtCraft-Launcher-Build/1.0")
+        .user_agent("StudioCraft-Build/1.0")
         .build();
     ureq::Agent::new_with_config(config)
 }

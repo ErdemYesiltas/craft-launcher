@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="StudioCraft">
+  <title>StudioCraft</title>
+  <rect x="10" y="10" width="48" height="48" rx="12" fill="#000000"/>
+  <rect x="70" y="10" width="48" height="48" rx="12" fill="none" stroke="#000000" stroke-width="10"/>
+  <rect x="10" y="70" width="48" height="48" rx="12" fill="none" stroke="#000000" stroke-width="10"/>
+  <rect x="70" y="70" width="48" height="48" rx="24" fill="#000000"/>
+</svg>

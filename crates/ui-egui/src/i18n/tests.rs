@@ -150,7 +150,7 @@ fn complete_catalogs_cover_every_ui_literal() {
         include_str!("../views.rs"),
         include_str!("../widgets.rs"),
         // The desktop shell's tray menu and tooltip.
-        include_str!("../../../../apps/artcraft-launcher/src/tray.rs"),
+        include_str!("../../../../apps/studiocraft/src/tray.rs"),
     ];
     let mut keys = BTreeSet::from([crate::nightly::NIGHTLY_INTRO_TEMPLATE, crate::nightly::NIGHTLY_INTRO_WARNING]);
     for source in sources {
@@ -215,7 +215,7 @@ fn update_all_accessible_name_starts_with_visible_caption_in_every_language() {
 #[test]
 fn product_names_stay_in_english() {
     for lang in Lang::all() {
-        for name in ["ArtCraft Launcher", "Craft App Suite", "Launcher"] {
+        for name in ["StudioCraft", "Craft App Suite", "Launcher"] {
             assert_eq!(tr(lang, name), name, "{}", lang.code());
         }
     }

@@ -66,18 +66,17 @@ fn desaturate(pixels: &mut [u8]) {
     }
 }
 
-/// The ArtCraft wordmark, as supplied: dark ink for light backgrounds, white for dark ones.
-/// An ArtCraft trademark, not covered by the MIT/Apache license (`docs/brand/LICENSE-brand.txt`).
+/// The StudioCraft wordmark: dark ink for light backgrounds, white for dark ones.
 pub fn artcraft_logo(dark_background: bool) -> ImageSource<'static> {
     if dark_background {
-        egui::include_image!("../../../docs/brand/artcraft-logo-white.svg")
+        egui::include_image!("../../../assets/brand/studiocraft-logo-white.svg")
     } else {
-        egui::include_image!("../../../docs/brand/artcraft-logo.svg")
+        egui::include_image!("../../../assets/brand/studiocraft-logo.svg")
     }
 }
 
-/// The ArtCraft wordmark's width / height (its SVG view box: 1038.05 × 108).
-pub const ARTCRAFT_LOGO_ASPECT: f32 = 1038.05 / 108.0;
+/// The StudioCraft wordmark's width / height (its SVG view box: 571.04 × 80.46).
+pub const BRAND_LOGO_ASPECT: f32 = 571.04 / 80.46;
 
 /// A social service's logo (Simple Icons, white, for tinting), by its name in `catalog::SOCIAL`.
 pub fn social(service: &str) -> Option<ImageSource<'static>> {
@@ -146,9 +145,9 @@ pub(crate) fn platform(name: &str) -> Option<ImageSource<'static>> {
     })
 }
 
-/// The ArtCraft "A" mark in blue, as supplied: the launcher's app icon and getartcraft.com's favicon.
+/// The StudioCraft mark: the launcher's app icon.
 pub fn artcraft_mark() -> ImageSource<'static> {
-    egui::include_image!("../../../docs/brand/artcraft-mark.svg")
+    egui::include_image!("../../../assets/brand/studiocraft-mark.svg")
 }
 
 fn nightly_icon_revision(id: &str) -> &'static str {
@@ -181,7 +180,7 @@ fn nightly_app(id: &str) -> Option<ImageSource<'static>> {
         "texturecraft" => egui::include_image!("../../../assets/nightly-icons/texturecraft.png"),
         "materialcraft" => egui::include_image!("../../../assets/nightly-icons/materialcraft.png"),
         "craft-anything" => egui::include_image!("../../../assets/nightly-icons/craft-anything.png"),
-        artcraft_launcher_core::catalog::LAUNCHER_ID => egui::include_image!("../../../assets/nightly-icons/artcraft-launcher.png"),
+        artcraft_launcher_core::catalog::LAUNCHER_ID => egui::include_image!("../../../assets/brand/studiocraft-nightly.png"),
         _ => return app(id),
     })
 }

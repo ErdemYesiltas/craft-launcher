@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="StudioCraft">
+  <title>StudioCraft</title>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7B5CFF"/>
+      <stop offset="1" stop-color="#14B8A6"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#bg)"/>
+  <rect x="28" y="28" width="32" height="32" rx="8" fill="#FFFFFF"/>
+  <rect x="68" y="28" width="32" height="32" rx="8" fill="#FFFFFF" fill-opacity="0.55"/>
+  <rect x="28" y="68" width="32" height="32" rx="8" fill="#FFFFFF" fill-opacity="0.55"/>
+  <rect x="68" y="68" width="32" height="32" rx="16" fill="#FFFFFF"/>
+</svg>

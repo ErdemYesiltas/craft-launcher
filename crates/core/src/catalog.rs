@@ -161,7 +161,7 @@ const fn app(
 // The bundled suite, in website display order, then the approved community apps.
 include!(concat!(env!("OUT_DIR"), "/catalog.rs"));
 
-/// The Apple Developer team that signs every official Craft App and ArtCraft Launcher (Learning
+/// The Apple Developer team that signs every official Craft App and StudioCraft (Learning
 /// Machines LLC): the macOS side of the Windows publisher check.
 pub const ARTCRAFT_TEAM_ID: &str = "DJ6XS33FX8";
 
@@ -186,21 +186,31 @@ pub const DISCORD_URL: &str = "https://discord.gg/artcraft";
 /// Deep link into the Discord application for the ArtCraft server invite.
 pub const DISCORD_APP_URL: &str = "discord://-/invite/artcraft";
 
-/// ArtCraft Launcher itself, described like a Craft App so it can update itself with the same
-/// machinery (asset names `artcraft-launcher-<ver>-…`, bundle id `ai.storyteller.artcraft-launcher`,
-/// `ArtCraft Launcher.app`). Not part of [`SUITE`].
-pub const LAUNCHER: CraftApp = app(
-    "artcraft-launcher",
-    "ArtCraft Launcher",
-    "Installs and updates the Craft App Suite",
-    [[0x0b, 0x0b, 0x0c], [0x0b, 0x0b, 0x0c], [0xf2, 0xf1, 0xee]],
-    "storytold/craft-launcher",
-);
+/// StudioCraft itself, described like a Craft App so it can update itself with the same
+/// machinery (asset names `studiocraft-<ver>-…`, bundle id `io.github.erdemyesiltas.studiocraft`,
+/// `StudioCraft.app`). Not part of [`SUITE`]. A community build based on ArtCraft Launcher: it
+/// updates from its own repository and carries no ArtCraft signing team, so a macOS self-install
+/// refuses until it has a Developer ID of its own.
+pub const LAUNCHER: CraftApp = CraftApp {
+    kind: AppKind::Community,
+    publisher: "StudioCraft",
+    msi_publisher: Some("StudioCraft"),
+    bundle: Some("io.github.erdemyesiltas.studiocraft"),
+    site: Some("https://github.com/ErdemYesiltas/craft-launcher"),
+    mac_team: None,
+    ..app(
+        "studiocraft",
+        "StudioCraft",
+        "Installs and updates the Craft App Suite",
+        [[0x0b, 0x0b, 0x0c], [0x0b, 0x0b, 0x0c], [0xf2, 0xf1, 0xee]],
+        "ErdemYesiltas/craft-launcher",
+    )
+};
 
 /// The launcher's own repo, checked so it can say when a newer launcher is out.
-pub const LAUNCHER_REPO: &str = "storytold/craft-launcher";
+pub const LAUNCHER_REPO: &str = "ErdemYesiltas/craft-launcher";
 /// The launcher's own asset stem.
-pub const LAUNCHER_ID: &str = "artcraft-launcher";
+pub const LAUNCHER_ID: &str = "studiocraft";
 
 include!(concat!(env!("OUT_DIR"), "/app_icons.rs"));
 

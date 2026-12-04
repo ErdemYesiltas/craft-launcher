@@ -296,34 +296,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "artcraft-launcher"
-version = "0.20.7"
-dependencies = [
- "artcraft-launcher-core",
- "artcraft-launcher-native",
- "artcraft-launcher-ui-egui",
- "eframe",
- "egui",
- "env_logger",
- "image",
- "jiff",
- "log",
- "notify-rust",
- "objc2 0.6.5",
- "objc2-app-kit 0.3.2",
- "objc2-foundation 0.3.2",
- "rfd",
- "ron",
- "serde",
- "serde_json",
- "tempfile",
- "tray-icon",
- "winreg",
- "winresource",
- "zbus",
-]
-
-[[package]]
 name = "artcraft-launcher-core"
 version = "0.20.7"
 dependencies = [
@@ -336,13 +308,6 @@ dependencies = [
  "sha2",
  "toml 1.1.8+spec-1.1.0",
  "ureq",
-]
-
-[[package]]
-name = "artcraft-launcher-mcp"
-version = "0.20.7"
-dependencies = [
- "craft-ai-mcp",
 ]
 
 [[package]]
@@ -400,22 +365,6 @@ dependencies = [
  "skrifa 0.44.0",
  "sys-locale",
  "wasm-bindgen",
-]
-
-[[package]]
-name = "artcraft-launcher-web"
-version = "0.20.7"
-dependencies = [
- "artcraft-launcher-core",
- "artcraft-launcher-ui-egui",
- "eframe",
- "egui",
- "js-sys",
- "log",
- "serde_json",
- "wasm-bindgen",
- "wasm-bindgen-futures",
- "web-sys",
 ]
 
 [[package]]
@@ -6149,6 +6098,57 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "6637bab7722d379c8b41ba849228d680cc12d0a45ba1fa2b48f2a30577a06731"
 dependencies = [
  "float-cmp",
+]
+
+[[package]]
+name = "studiocraft"
+version = "0.20.7"
+dependencies = [
+ "artcraft-launcher-core",
+ "artcraft-launcher-native",
+ "artcraft-launcher-ui-egui",
+ "eframe",
+ "egui",
+ "env_logger",
+ "image",
+ "jiff",
+ "log",
+ "notify-rust",
+ "objc2 0.6.5",
+ "objc2-app-kit 0.3.2",
+ "objc2-foundation 0.3.2",
+ "rfd",
+ "ron",
+ "serde",
+ "serde_json",
+ "tempfile",
+ "tray-icon",
+ "winreg",
+ "winresource",
+ "zbus",
+]
+
+[[package]]
+name = "studiocraft-mcp"
+version = "0.20.7"
+dependencies = [
+ "craft-ai-mcp",
+]
+
+[[package]]
+name = "studiocraft-web"
+version = "0.20.7"
+dependencies = [
+ "artcraft-launcher-core",
+ "artcraft-launcher-ui-egui",
+ "eframe",
+ "egui",
+ "js-sys",
+ "log",
+ "serde_json",
+ "wasm-bindgen",
+ "wasm-bindgen-futures",
+ "web-sys",
 ]
 
 [[package]]
