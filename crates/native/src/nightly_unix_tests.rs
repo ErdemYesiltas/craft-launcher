@@ -451,7 +451,7 @@ fn app_specific_stable_roots_refuse_ancestors_descendants_and_aliases_but_allow_
     for candidate in [&stable, &stable.join("nested"), &shared] {
         assert!(disjoint(std::slice::from_ref(candidate), std::slice::from_ref(&stable)).is_err());
     }
-    assert!(disjoint(&[shared.join("artcraft-launcher/pre-release/v1")], std::slice::from_ref(&stable)).is_ok());
+    assert!(disjoint(&[shared.join("studiocraft/pre-release/v1")], std::slice::from_ref(&stable)).is_ok());
     let alias = root.join("alias");
     std::os::unix::fs::symlink(&stable, &alias).unwrap();
     assert!(disjoint(&[alias.join("nightly")], std::slice::from_ref(&stable)).is_err());
@@ -729,7 +729,7 @@ fn linux_stable_fence_uses_the_rows_app_and_refuses_overlapping_nightly_data() {
     let inside = config.join("cadcraft/nightly");
     std::fs::create_dir_all(&inside).unwrap();
     assert!(disjoint(std::slice::from_ref(&inside), &protected).is_err());
-    let elsewhere = home.join(".local/share/artcraft-launcher/pre-release/v1/data");
+    let elsewhere = home.join(".local/share/studiocraft/pre-release/v1/data");
     std::fs::create_dir_all(&elsewhere).unwrap();
     assert!(disjoint(&[elsewhere], &protected).is_ok());
 }

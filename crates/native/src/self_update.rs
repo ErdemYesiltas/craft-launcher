@@ -1,4 +1,4 @@
-//! ArtCraft Launcher updating itself.
+//! StudioCraft updating itself.
 //!
 //! Delegated to [`craft_update::self_update`].
 
@@ -15,19 +15,30 @@ use crate::paths::Paths;
 
 pub use craft_update::self_update::{FINISH_FLAG, Install, PRETEND_VAR};
 
+/// This launcher as craft-update sees it. craft-update's own `suite::LAUNCHER` is ArtCraft
+/// Launcher; StudioCraft updates from its own repository, asset stem and bundle id instead.
+pub const SELF: craft_update::App = {
+    use artcraft_launcher_core::catalog::LAUNCHER;
+    craft_update::App {
+        developer: LAUNCHER.publisher,
+        bundle_id_override: LAUNCHER.bundle,
+        ..craft_update::App::new(LAUNCHER.id, LAUNCHER.name, LAUNCHER.tagline, LAUNCHER.repo)
+    }
+};
+
 /// The version this launcher counts as (see [`PRETEND_VAR`]).
 pub fn current_version() -> Option<Version> {
-    craft_update::self_update::current_version(&craft_update::suite::LAUNCHER, env!("CARGO_PKG_VERSION"))
+    craft_update::self_update::current_version(&SELF, env!("CARGO_PKG_VERSION"))
 }
 
 /// How this copy is installed, if it's one the launcher knows how to replace.
 pub fn current() -> Option<Install> {
-    craft_update::self_update::current(&craft_update::suite::LAUNCHER)
+    craft_update::self_update::current(&SELF)
 }
 
 /// Whether this copy can update itself: [`current`] finds it and, on Windows, it is signed.
 pub fn is_self_updating() -> bool {
-    craft_update::self_update::is_self_updating(&craft_update::suite::LAUNCHER)
+    craft_update::self_update::is_self_updating(&SELF)
 }
 
 fn to_update_paths(paths: &Paths) -> craft_update::Paths {
@@ -103,7 +114,7 @@ pub fn update(
     let update_release = to_update_release(release, repo);
     let update_platform = to_update_platform(platform);
     let update_paths = to_update_paths(paths);
-    let update_http = craft_update::Http::new("ArtCraft-Launcher/SelfUpdate")?;
+    let update_http = craft_update::Http::new("StudioCraft/SelfUpdate")?;
     let mut update_phase = |p: craft_update::JobPhase| {
         phase(match p {
             craft_update::JobPhase::Downloading { done, total } => JobPhase::Downloading { done, total },
@@ -115,7 +126,7 @@ pub fn update(
         });
     };
     craft_update::self_update::update(
-        &craft_update::suite::LAUNCHER,
+        &SELF,
         install,
         &update_release,
         update_platform,
@@ -161,13 +172,13 @@ fn update_kind(install: &Install) -> craft_update::PackageKind {
 /// Whether `release` has the file that updating `install` on `platform` downloads ([`kind`]),
 /// picked as [`update`] picks it. The pick reads only the file names, so the repo is left empty.
 pub fn installs_from(install: &Install, release: &Release, platform: Platform) -> bool {
-    let app = &craft_update::suite::LAUNCHER;
+    let app = &SELF;
     craft_update::pick_asset(&to_update_release(release, ""), &[app.id], to_update_platform(platform), &[update_kind(install)]).is_some()
 }
 
 /// Finishes an update when this program was started as the update helper.
 pub fn finish(args: &[OsString]) -> Option<Result<(), String>> {
-    craft_update::self_update::finish(&craft_update::suite::LAUNCHER, args)
+    craft_update::self_update::finish(&SELF, args)
 }
 
 #[cfg(test)]
@@ -179,19 +190,19 @@ mod tests {
     /// repository, and is refused as the launcher's own.
     #[test]
     fn the_update_checks_links_against_the_repo_the_release_came_from() {
-        let app = &craft_update::suite::LAUNCHER;
+        let app = &SELF;
         let sums = |name: &str| [("a".repeat(64), name.to_string())];
         let renamed = artcraft_launcher_core::release::release_from_sums(
-            "storytold/artcraft-launcher-next",
+            "storytold/studiocraft-next",
             "v0.9.0",
-            &sums("artcraft-launcher-0.9.0-linux-x86_64.AppImage"),
+            &sums("studiocraft-0.9.0-linux-x86_64.AppImage"),
         );
-        let carried = to_update_release(&renamed, "storytold/artcraft-launcher-next");
+        let carried = to_update_release(&renamed, "storytold/studiocraft-next");
         assert!(craft_update::install::check_download_link(app, &carried, &carried.assets[0]).is_ok());
         let own = to_update_release(&renamed, "");
         assert!(craft_update::install::check_download_link(app, &own, &own.assets[0]).is_err());
 
-        let launcher = artcraft_launcher_core::release::release_from_sums(app.repo, "v0.9.0", &sums("artcraft-launcher-0.9.0-linux-x86_64.AppImage"));
+        let launcher = artcraft_launcher_core::release::release_from_sums(app.repo, "v0.9.0", &sums("studiocraft-0.9.0-linux-x86_64.AppImage"));
         let launcher = to_update_release(&launcher, app.repo);
         assert!(craft_update::install::check_download_link(app, &launcher, &launcher.assets[0]).is_ok());
     }
@@ -203,7 +214,7 @@ mod tests {
     fn a_release_without_the_installed_format_for_this_platform_does_not_install() {
         use artcraft_launcher_core::platform::{Arch, Os};
         use std::path::PathBuf;
-        let app = &craft_update::suite::LAUNCHER;
+        let app = &SELF;
         let release = |names: &[&str]| {
             let sums: Vec<(String, String)> = names.iter().map(|n| ("a".repeat(64), (*n).to_string())).collect();
             artcraft_launcher_core::release::release_from_sums(app.repo, "v0.9.0", &sums)
@@ -212,11 +223,11 @@ mod tests {
         let msi = Install::Msi(PathBuf::new());
         let portable = Install::Portable(PathBuf::new());
 
-        let with_msi = release(&["artcraft-launcher-0.9.0-windows-x64.msi"]);
+        let with_msi = release(&["studiocraft-0.9.0-windows-x64.msi"]);
         assert!(installs_from(&msi, &with_msi, windows_x64));
-        let appimage_only = release(&["artcraft-launcher-0.9.0-linux-x86_64.AppImage"]);
+        let appimage_only = release(&["studiocraft-0.9.0-linux-x86_64.AppImage"]);
         assert!(!installs_from(&msi, &appimage_only, windows_x64));
-        let other_arch = release(&["artcraft-launcher-0.9.0-windows-arm64.msi"]);
+        let other_arch = release(&["studiocraft-0.9.0-windows-arm64.msi"]);
         assert!(!installs_from(&msi, &other_arch, windows_x64));
         assert!(installs_from(&msi, &other_arch, Platform { os: Os::Windows, arch: Arch::Arm64 }));
         assert!(!installs_from(&portable, &with_msi, windows_x64));
@@ -251,36 +262,36 @@ mod tests {
 
         use artcraft_launcher_core::release::Asset;
         use artcraft_launcher_core::{Arch, Os};
-        // ArtCraft Launcher v0.19.0's files, without the signatures: macOS has only the disk
+        // StudioCraft v0.19.0's files, without the signatures: macOS has only the disk
         // image, and Windows has no x86 build.
         let names = [
-            "artcraft-launcher-0.19.0-freebsd-aarch64.tar.gz",
-            "artcraft-launcher-0.19.0-freebsd-x86_64.tar.gz",
-            "artcraft-launcher-0.19.0-linux-aarch64.AppImage",
-            "artcraft-launcher-0.19.0-linux-aarch64.AppImage.zsync",
-            "artcraft-launcher-0.19.0-linux-aarch64.deb",
-            "artcraft-launcher-0.19.0-linux-aarch64.flatpak",
-            "artcraft-launcher-0.19.0-linux-aarch64.oci-manifest.json",
-            "artcraft-launcher-0.19.0-linux-aarch64.pkg.tar.zst",
-            "artcraft-launcher-0.19.0-linux-aarch64.rpm",
-            "artcraft-launcher-0.19.0-linux-aarch64.tar.gz",
-            "artcraft-launcher-0.19.0-linux-riscv64.deb",
-            "artcraft-launcher-0.19.0-linux-riscv64.rpm",
-            "artcraft-launcher-0.19.0-linux-riscv64.tar.gz",
-            "artcraft-launcher-0.19.0-linux-x86_64.AppImage",
-            "artcraft-launcher-0.19.0-linux-x86_64.AppImage.zsync",
-            "artcraft-launcher-0.19.0-linux-x86_64.deb",
-            "artcraft-launcher-0.19.0-linux-x86_64.flatpak",
-            "artcraft-launcher-0.19.0-linux-x86_64.oci-manifest.json",
-            "artcraft-launcher-0.19.0-linux-x86_64.pkg.tar.zst",
-            "artcraft-launcher-0.19.0-linux-x86_64.rpm",
-            "artcraft-launcher-0.19.0-linux-x86_64.tar.gz",
-            "artcraft-launcher-0.19.0-macos-universal.dmg",
-            "artcraft-launcher-0.19.0-windows-arm64-portable.zip",
-            "artcraft-launcher-0.19.0-windows-arm64.msi",
-            "artcraft-launcher-0.19.0-windows-x64-portable.zip",
-            "artcraft-launcher-0.19.0-windows-x64.msi",
-            "artcraft-launcher-web-0.19.0.zip",
+            "studiocraft-0.19.0-freebsd-aarch64.tar.gz",
+            "studiocraft-0.19.0-freebsd-x86_64.tar.gz",
+            "studiocraft-0.19.0-linux-aarch64.AppImage",
+            "studiocraft-0.19.0-linux-aarch64.AppImage.zsync",
+            "studiocraft-0.19.0-linux-aarch64.deb",
+            "studiocraft-0.19.0-linux-aarch64.flatpak",
+            "studiocraft-0.19.0-linux-aarch64.oci-manifest.json",
+            "studiocraft-0.19.0-linux-aarch64.pkg.tar.zst",
+            "studiocraft-0.19.0-linux-aarch64.rpm",
+            "studiocraft-0.19.0-linux-aarch64.tar.gz",
+            "studiocraft-0.19.0-linux-riscv64.deb",
+            "studiocraft-0.19.0-linux-riscv64.rpm",
+            "studiocraft-0.19.0-linux-riscv64.tar.gz",
+            "studiocraft-0.19.0-linux-x86_64.AppImage",
+            "studiocraft-0.19.0-linux-x86_64.AppImage.zsync",
+            "studiocraft-0.19.0-linux-x86_64.deb",
+            "studiocraft-0.19.0-linux-x86_64.flatpak",
+            "studiocraft-0.19.0-linux-x86_64.oci-manifest.json",
+            "studiocraft-0.19.0-linux-x86_64.pkg.tar.zst",
+            "studiocraft-0.19.0-linux-x86_64.rpm",
+            "studiocraft-0.19.0-linux-x86_64.tar.gz",
+            "studiocraft-0.19.0-macos-universal.dmg",
+            "studiocraft-0.19.0-windows-arm64-portable.zip",
+            "studiocraft-0.19.0-windows-arm64.msi",
+            "studiocraft-0.19.0-windows-x64-portable.zip",
+            "studiocraft-0.19.0-windows-x64.msi",
+            "studiocraft-web-0.19.0.zip",
             "SHA256SUMS.txt",
         ];
         let release = Release {
@@ -305,7 +316,7 @@ mod tests {
         assert!(!installs_from(&Install::Portable(PathBuf::new()), &release, windows(Arch::X86)));
         assert!(!installs_from(&Install::MacApp(PathBuf::new()), &Release::default(), mac));
         // The file is looked for by the update's own rules, which don't take this spelling.
-        let name = "artcraft-launcher_0.18.0_x86_64.msi";
+        let name = "studiocraft_0.18.0_x86_64.msi";
         let other = Release {
             assets: vec![Asset { name: name.into(), size: 1, url: format!("https://example.invalid/{name}"), sha256: None }],
             ..Release::default()

@@ -91,7 +91,7 @@ fn review_probe_abrupt_replace_can_restart_with_old_record() {
     if isolated_probe("review_probe_abrupt_replace_can_restart_with_old_record") {
         return;
     }
-    const CHILD_ROOT: &str = "ARTCRAFT_LAUNCHER_REVIEW_CRASH_TEST_ROOT";
+    const CHILD_ROOT: &str = "STUDIOCRAFT_REVIEW_CRASH_TEST_ROOT";
     if let Some(root) = std::env::var_os(CHILD_ROOT) {
         let root = std::path::PathBuf::from(root);
         let paths = paths(&root);

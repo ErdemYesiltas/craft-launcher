@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=StudioCraft
+GenericName=App Launcher
+Comment=Install, update and launch the Craft App Suite
+Exec=studiocraft
+TryExec=studiocraft
+Icon=io.github.erdemyesiltas.studiocraft
+Terminal=false
+StartupNotify=true
+StartupWMClass=io.github.erdemyesiltas.studiocraft
+Categories=Utility;PackageManager;
+Keywords=artcraft;craft;launcher;installer;updater;photocraft;filmcraft;apps;

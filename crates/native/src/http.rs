@@ -8,7 +8,7 @@ use std::time::Duration;
 
 use sha2::{Digest, Sha256};
 
-const USER_AGENT: &str = concat!("ArtCraftLauncher/", env!("CARGO_PKG_VERSION"));
+const USER_AGENT: &str = concat!("StudioCraft/", env!("CARGO_PKG_VERSION"));
 /// Largest JSON or text answer we read.
 const MAX_SMALL: u64 = 4 << 20;
 /// Largest GitHub API answer we read: 100 releases of an app with 49 assets are about 10 MB.
@@ -216,7 +216,7 @@ impl Http {
             .new_agent();
         // An optional token raises GitHub's limit from 60 to 5000 requests an hour. Only ever sent
         // to api.github.com.
-        let token = std::env::var("ARTCRAFT_LAUNCHER_GITHUB_TOKEN").ok().map(|t| t.trim().to_string()).filter(|t| !t.is_empty());
+        let token = std::env::var("STUDIOCRAFT_GITHUB_TOKEN").ok().map(|t| t.trim().to_string()).filter(|t| !t.is_empty());
         let budget = std::sync::Arc::new(crate::github_budget::GitHubBudget::in_memory(crate::github_budget::STABLE));
         Ok(Self {
             small,
@@ -243,7 +243,7 @@ impl Http {
     /// This is used only by the immutable Nightly backend, never by stable requests.
     pub(crate) fn with_nightly_test_transport(mut self) -> Result<Self, String> {
         if cfg!(all(feature = "local-mirror", debug_assertions))
-            && let Ok(base) = std::env::var("ARTCRAFT_LAUNCHER_DOWNLOAD_BASE")
+            && let Ok(base) = std::env::var("STUDIOCRAFT_DOWNLOAD_BASE")
         {
             self.nightly_mirror = Some(NightlyMirror::new(&base)?);
         }
@@ -284,7 +284,7 @@ impl Http {
     }
 
     /// This client without the user's GitHub token, for tests that must not depend on the
-    /// environment's `ARTCRAFT_LAUNCHER_GITHUB_TOKEN`.
+    /// environment's `STUDIOCRAFT_GITHUB_TOKEN`.
     #[cfg(test)]
     pub(crate) fn without_token(mut self) -> Self {
         self.token = None;

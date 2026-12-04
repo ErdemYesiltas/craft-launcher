@@ -1,14 +1,14 @@
 {
-  "id": "artcraft-launcher",
-  "name": "ArtCraft Launcher",
+  "id": "studiocraft",
+  "name": "StudioCraft",
   "mode": "perUser",
-  "upgradeCode": "1AC08DBF-D4CF-4BA4-A81E-CAA5C1004974",
+  "upgradeCode": "2A015D3C-46D1-4D22-ABE7-38202A873FFF",
   "sources": [
-    "artcraft-launcher.wxs"
+    "studiocraft.wxs"
   ],
-  "icon": "assets/app-icon/artcraft-launcher.ico",
+  "icon": "assets/app-icon/studiocraft.ico",
   "localization": [
-    "artcraft-launcher.en-us.wxl"
+    "studiocraft.en-us.wxl"
   ],
   "extensions": [
     "UI",
@@ -16,37 +16,37 @@
   ],
   "payloads": [
     "NOTICE",
-    "artcraft-launcher.exe",
+    "studiocraft.exe",
     "craft-ai-mcp.exe"
   ],
   "registry": [
     [
       "1",
-      "Software\\Learning Machines LLC\\ArtCraft Launcher",
+      "Software\\StudioCraft\\StudioCraft",
       "InstallDir",
       "[INSTALLFOLDER]"
     ],
     [
       "1",
-      "Software\\Learning Machines LLC\\ArtCraft Launcher",
+      "Software\\StudioCraft\\StudioCraft",
       "DesktopShortcutChoice",
       "[DESKTOPSHORTCUTCHOICE]"
     ],
     [
       "1",
-      "Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\artcraft-launcher.exe",
+      "Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\studiocraft.exe",
       "",
-      "[#ArtCraftLauncherExe]"
+      "[#StudioCraftExe]"
     ],
     [
       "1",
-      "Software\\Learning Machines LLC\\ArtCraft Launcher",
+      "Software\\StudioCraft\\StudioCraft",
       "StartMenuShortcut",
       "#1"
     ],
     [
       "1",
-      "Software\\Learning Machines LLC\\ArtCraft Launcher",
+      "Software\\StudioCraft\\StudioCraft",
       "DesktopShortcut",
       "#1"
     ]

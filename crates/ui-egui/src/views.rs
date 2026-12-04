@@ -151,7 +151,7 @@ fn update_split<'a>(ui: &Ui, place: Place, main_w: f32, open: &'a str, update: &
 /// Why a newer release noted beside an installed copy isn't offered as an update: `newer` from
 /// [`LauncherUi::out_of_reach`].
 fn out_of_reach_tip(newer: Option<String>) -> Option<String> {
-    Some(fmt(tl!("{latest} is out, but ArtCraft Launcher can't install it over this copy."), &[("latest", &newer?)]))
+    Some(fmt(tl!("{latest} is out, but StudioCraft can't install it over this copy."), &[("latest", &newer?)]))
 }
 
 /// The width of the main button: what's left of `width` beside the square `⋯` menu.
@@ -192,7 +192,7 @@ impl LauncherUi {
         let wide = wide_header(ui.ctx());
         let channel_width = self.channel_navigation_width(ui);
         let logo_h = if wide { 16.5 } else { 14.0 };
-        let logo = vec2(logo_h * crate::icons::ARTCRAFT_LOGO_ASPECT, logo_h);
+        let logo = vec2(logo_h * crate::icons::BRAND_LOGO_ASPECT, logo_h);
         // The Settings gear and the announcements bell are each one h-wide cell.
         let right_inset = if bar == TitleBar::Custom {
             0.0
@@ -216,7 +216,7 @@ impl LauncherUi {
             if bar == TitleBar::MacOs {
                 ui.add_space(TRAFFIC_LIGHTS_W);
             }
-            // The ArtCraft wordmark exactly as supplied, in its own cell.
+            // The StudioCraft wordmark, in its own cell.
             let (cell, _) = ui.allocate_exact_size(
                 vec2(
                     if compact_brand {
@@ -234,14 +234,14 @@ impl LauncherUi {
                 Rect::from_center_size(if wide { egui::pos2(cell.left() + 40.0 + logo.x / 2.0, cell.center().y) } else { cell.center() }, logo);
             if compact_brand {
                 egui::Image::new(crate::icons::artcraft_mark())
-                    .alt_text(tl!("ArtCraft"))
+                    .alt_text(tl!("StudioCraft"))
                     .paint_at(ui, Rect::from_center_size(cell.center(), vec2(28.0, 28.0)));
             } else {
-                egui::Image::new(crate::icons::artcraft_logo(t.dark)).alt_text(tl!("ArtCraft")).paint_at(ui, logo_rect);
+                egui::Image::new(crate::icons::artcraft_logo(t.dark)).alt_text(tl!("StudioCraft")).paint_at(ui, logo_rect);
             }
             if wide {
                 let home = ui.interact(cell, ui.scope_id().with("brand-home"), Sense::click());
-                home.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, true, tl!("ArtCraft")));
+                home.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, true, tl!("StudioCraft")));
                 if home.has_focus() {
                     // The house ring sits around the wordmark itself: the cell runs to the window edge.
                     widgets::paint_focus_ring(ui, logo_rect.expand(4.0), &t);
@@ -322,7 +322,7 @@ impl LauncherUi {
         }
     }
 
-    /// A banner over the toolbar when a newer ArtCraft Launcher release is known: either the
+    /// A banner over the toolbar when a newer StudioCraft release is known: either the
     /// update-in-place controls, or a plain link when this build can't update itself.
     fn launcher_update_banner(&mut self, ui: &mut Ui, t: &Tokens, r: &artcraft_launcher_core::Release) {
         egui::Frame::new()
@@ -334,7 +334,7 @@ impl LauncherUi {
                     widgets::tag(ui, tl!("Update"), t.accent, Color32::WHITE);
                     ui.add_space(4.0);
                     ui.label(
-                        RichText::new(fmt(tl!("ArtCraft Launcher {version} is available."), &[("version", &r.version_label())]))
+                        RichText::new(fmt(tl!("StudioCraft {version} is available."), &[("version", &r.version_label())]))
                             .family(theme::medium())
                             .color(t.ink_strong),
                     );
@@ -2531,7 +2531,7 @@ mod tests {
         Release {
             tag: "v0.4.1".into(),
             version: None,
-            name: "ArtCraft Launcher v0.4.1".into(),
+            name: "StudioCraft v0.4.1".into(),
             published_at: None,
             html_url: "https://github.com/storytold/craft-launcher/releases/tag/v0.4.1".into(),
             notes: String::new(),

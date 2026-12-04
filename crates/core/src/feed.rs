@@ -945,8 +945,10 @@ sha256 = "{HASH}"
         let sig = STANDARD.encode(key.sign(toml.as_bytes()).to_bytes());
         let feed = Feed::parse_signed_catalog_with_key(toml.as_bytes(), sig.as_bytes(), &key.verifying_key()).unwrap();
 
-        let FeedAnswer::Fresh(Some(launcher)) = feed.answer(&LAUNCHER, NOW) else { panic!() };
-        assert_eq!(launcher.tag, "v0.20.4");
+        // ArtCraft's own launcher release is in the feed, but it never answers for this launcher:
+        // StudioCraft updates from its own repository, not into ArtCraft Launcher.
+        assert!(feed.apps.contains_key("artcraft-launcher"));
+        assert!(!matches!(feed.answer(&LAUNCHER, NOW), FeedAnswer::Fresh(Some(_))));
 
         let FeedAnswer::Fresh(Some(stable)) = feed.answer(app("photocraft"), NOW) else { panic!() };
         assert_eq!(stable.tag, "v0.23.1");
